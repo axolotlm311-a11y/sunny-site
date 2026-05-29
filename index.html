@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SUNNY</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+    position:relative;
+    background:black;
+}
+
+/* FUNDO */
+.background{
+    position:fixed;
+    width:100%;
+    height:100%;
+    
+    background:url('https://media.discordapp.net/attachments/1346206751694917744/1509247051068604506/168_Sem_Titulo_20260527142812.png?ex=6a1b1e59&is=6a19ccd9&hm=164acf274bb6d403da7f049789306f4f442f1fbccc27c159b0292b4b99e2078d&=&format=webp&quality=lossless');
+
+    background-size:cover;
+    background-position:center;
+
+    animation:zoom 20s infinite alternate;
+
+    z-index:-2;
+}
+
+/* CONTAINER */
+.container{
+    position:absolute;
+    left:50%;
+    bottom:50px;
+    transform:translateX(-50%);
+
+    width:500px;
+    max-width:90%;
+
+    padding:25px;
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,0.2);
+
+    border-radius:25px;
+
+    box-shadow:
+    0 0 20px rgba(255,255,255,0.08),
+    0 0 40px rgba(255,105,180,0.08);
+
+    text-align:center;
+
+    animation:fade 1.5s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateX(-50%) translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(-50%) translateY(0);
+    }
+}
+
+/* GLITCH SUAVE */
+h1{
+    color:white;
+    margin-bottom:20px;
+    font-size:42px;
+    position:relative;
+
+    animation:glitch 3s infinite;
+}
+
+@keyframes glitch{
+
+    0%{
+        text-shadow:
+        2px 0 #ff66cc,
+        -2px 0 #66ccff;
+    }
+
+    25%{
+        text-shadow:
+        -2px 0 #ff66cc,
+        2px 0 #66ccff;
+    }
+
+    50%{
+        text-shadow:
+        2px 2px #ff66cc,
+        -2px -2px #66ccff;
+    }
+
+    75%{
+        text-shadow:
+        -1px 1px #ff66cc,
+        1px -1px #66ccff;
+    }
+
+    100%{
+        text-shadow:
+        2px 0 #ff66cc,
+        -2px 0 #66ccff;
+    }
+}
+
+/* INPUT */
+input{
+    width:100%;
+    padding:18px;
+
+    border:none;
+    outline:none;
+
+    background:transparent;
+
+    border-bottom:2px solid rgba(255,255,255,0.7);
+
+    color:white;
+
+    font-size:34px;
+
+    text-align:center;
+
+    transition:0.3s;
+}
+
+input:focus{
+    border-bottom:2px solid #ff66cc;
+
+    box-shadow:0 10px 20px rgba(255,105,180,0.15);
+}
+
+input::placeholder{
+    color:rgba(255,255,255,0.6);
+}
+
+/* BOTÃO */
+button{
+    margin-top:25px;
+
+    width:100%;
+    padding:15px;
+
+    border:none;
+    border-radius:15px;
+
+    background:#ff66cc;
+
+    color:white;
+
+    font-size:22px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    box-shadow:0 0 20px rgba(255,105,180,0.4);
+}
+
+button:hover{
+    background:#ff3399;
+
+    transform:scale(1.03);
+
+    box-shadow:0 0 35px rgba(255,105,180,0.6);
+}
+
+/* ERRO */
+.erro{
+    margin-top:15px;
+    color:#ffd2d2;
+    display:none;
+    font-size:18px;
+}
+
+/* PAGINA 2 */
+.pagina2{
+    position:fixed;
+    width:100%;
+    height:100%;
+
+    background:black;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    z-index:999;
+
+    animation:fade2 1s ease;
+}
+
+@keyframes fade2{
+    from{
+        opacity:0;
+    }
+    to{
+        opacity:1;
+    }
+}
+
+.pagina2 h2{
+    color:white;
+    font-size:50px;
+    margin-bottom:30px;
+
+    text-shadow:0 0 15px rgba(255,255,255,0.4);
+}
+
+/* BOTÃO YOUTUBE */
+.youtube{
+    padding:18px 35px;
+
+    background:#111;
+    color:red;
+
+    text-decoration:none;
+
+    border-radius:15px;
+
+    font-size:22px;
+    font-weight:bold;
+
+    transition:0.3s;
+
+    border:1px solid rgba(255,0,0,0.4);
+
+    box-shadow:0 0 20px rgba(255,0,0,0.2);
+}
+
+.youtube:hover{
+    background:#cc0000;
+
+    color:white;
+
+    transform:scale(1.05);
+
+    box-shadow:0 0 30px rgba(255,0,0,0.5);
+}
+
+/* SHAKE */
+@keyframes shake{
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-5px);}
+    50%{transform:translateX(5px);}
+    75%{transform:translateX(-5px);}
+    100%{transform:translateX(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSICA -->
+<audio autoplay loop>
+    <source src="https://files.catbox.moe/8z1x6o.mp3" type="audio/mpeg">
+</audio>
+
+<!-- FUNDO -->
+<div class="background"></div>
+<div class="overlay"></div>
+
+<!-- CAIXA -->
+<div class="container" id="tela1">
+
+    <h1>SUNNY</h1>
+
+    <input 
+        type="text"
+        id="horario"
+        placeholder="00:00"
+        maxlength="5"
+    >
+
+    <button onclick="verificarHorario()">
+        Confirmar
+    </button>
+
+    <div class="erro" id="erro">
+        Incorreto...
+    </div>
+
+</div>
+
+<!-- SEGUNDA PAGINA -->
+<div class="pagina2" id="pagina2">
+
+    <h2>Certa resposta!</h2>
+
+    <a 
+        class="youtube"
+        href="https://www.youtube.com/@MispoKorolya"
+        target="_blank"
+    >
+        Acesse
+    </a>
+
+</div>
+
+<script>
+
+/* INPUT */
+const input = document.getElementById("horario");
+
+input.addEventListener("input", ()=>{
+
+    let valor = input.value.replace(/\D/g,'');
+
+    if(valor.length >= 3){
+        valor = valor.substring(0,2) + ":" + valor.substring(2,4);
+    }
+
+    input.value = valor;
+});
+
+/* VERIFICA */
+function verificarHorario(){
+
+    const valor = document.getElementById("horario").value;
+
+    if(valor === "13:29"){
+
+        document.getElementById("tela1").style.display = "none";
+
+        document.getElementById("pagina2").style.display = "flex";
+
+    }else{
+
+        const erro = document.getElementById("erro");
+
+        erro.style.display = "block";
+
+        input.style.animation = "shake 0.3s";
+
+        setTimeout(()=>{
+            input.style.animation = "";
+        },300);
+    }
+}
+
+</script>
+
+</body>
+</html>
